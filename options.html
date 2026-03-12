@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>YouTube Minimal — Settings</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0a0a0a;
+      color: #e2e2e2;
+      font-family: 'IBM Plex Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .wordmark {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 600;
+      color: #e2e2e2;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    /* ── Master toggle section ── */
+    .master {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid #1e1e1e;
+      margin-bottom: 32px;
+    }
+
+    .master-label {
+      font-size: 16px;
+      font-weight: 500;
+      color: #e2e2e2;
+    }
+
+    .master-sub {
+      font-size: 12px;
+      color: #444;
+      margin-top: 3px;
+      font-family: 'IBM Plex Mono', monospace;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Section headers ── */
+    .section-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #333;
+      margin-bottom: 12px;
+    }
+
+    /* ── Toggle rows ── */
+    .toggle-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 36px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #141414;
+      transition: opacity 0.2s;
+    }
+
+    .toggle-row.disabled-by-master {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .toggle-info { flex: 1; }
+
+    .toggle-label {
+      font-size: 15px;
+      font-weight: 400;
+      color: #c8c8c8;
+    }
+
+    .toggle-desc {
+      font-size: 11px;
+      color: #3a3a3a;
+      margin-top: 3px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    /* ── Toggle switch ── */
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+      margin-left: 20px;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #1e1e1e;
+      border: 1px solid #2a2a2a;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      top: 3px;
+      background: #444;
+      border-radius: 50%;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    input:checked + .slider {
+      background: #0d2b1a;
+      border-color: #1a5a30;
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(20px);
+      background: #3a9a5a;
+    }
+
+    /* Master toggle is bigger */
+    .switch.master-switch {
+      width: 52px;
+      height: 28px;
+    }
+
+    .switch.master-switch .slider::before {
+      width: 20px;
+      height: 20px;
+    }
+
+    .switch.master-switch input:checked + .slider::before {
+      transform: translateX(24px);
+    }
+
+    /* ── Save feedback ── */
+    #save-status {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: #3a9a5a;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 0.3s;
+      margin-top: 8px;
+      height: 20px;
+    }
+
+    #save-status.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="wordmark">YT Minimal</div>
+    <h1>Settings</h1>
+
+    <!-- Master toggle -->
+    <div class="master">
+      <div>
+        <div class="master-label">List view</div>
+        <div class="master-sub">Disable to restore default YouTube layout</div>
+      </div>
+      <label class="switch master-switch">
+        <input type="checkbox" id="enabled" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <!-- Info fields -->
+    <div class="section-title">Info fields</div>
+    <div class="toggle-group" id="field-group">
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-label">Channel name</div>
+          <div class="toggle-desc">Link to the uploader's channel</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="showChannel" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-label">Duration</div>
+          <div class="toggle-desc">Video length, e.g. 14:17</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="showDuration" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-label">View count</div>
+          <div class="toggle-desc">e.g. 121K views</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="showViews" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-label">Upload age</div>
+          <div class="toggle-desc">e.g. 8 months ago</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="showAge" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-label">Badges</div>
+          <div class="toggle-desc">Live, Members only, New</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="showBadges" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+    </div>
+
+    <div id="save-status">Saved</div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

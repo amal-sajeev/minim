@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 260px;
+      background: #0a0a0a;
+      color: #e2e2e2;
+      font-family: 'IBM Plex Sans', sans-serif;
+      padding: 18px;
+    }
+
+    .wordmark {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      font-size: 15px;
+      font-weight: 500;
+      color: #e2e2e2;
+    }
+
+    /* Master switch bigger + labeled */
+    .master-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0 14px;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 12px;
+    }
+
+    .master-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #aaa;
+      font-family: 'IBM Plex Mono', monospace;
+      letter-spacing: 0.04em;
+    }
+
+    /* Section label */
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #2e2e2e;
+      margin-bottom: 6px;
+    }
+
+    /* Toggle rows */
+    .rows { display: flex; flex-direction: column; }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid #111;
+      transition: opacity 0.2s;
+    }
+
+    .row:last-child { border-bottom: none; }
+
+    .row.dimmed { opacity: 0.25; pointer-events: none; }
+
+    .row-label {
+      font-size: 13px;
+      color: #c0c0c0;
+    }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #1c1c1c;
+      border: 1px solid #252525;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      left: 3px;
+      top: 3px;
+      background: #3a3a3a;
+      border-radius: 50%;
+      transition: transform 0.18s, background 0.18s;
+    }
+
+    input:checked + .slider {
+      background: #0d2b1a;
+      border-color: #1c5030;
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(16px);
+      background: #3a9a5a;
+    }
+
+    /* Master switch slightly larger */
+    .switch-lg {
+      width: 42px;
+      height: 23px;
+    }
+    .switch-lg .slider::before {
+      width: 15px;
+      height: 15px;
+    }
+    .switch-lg input:checked + .slider::before {
+      transform: translateX(19px);
+    }
+
+    .saved {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: #3a9a5a;
+      letter-spacing: 0.06em;
+      text-align: right;
+      height: 16px;
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .saved.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wordmark">YT Minimal</div>
+  <div class="header">
+    <h1>Settings</h1>
+  </div>
+
+  <div class="master-row">
+    <span class="master-label">List view</span>
+    <label class="switch switch-lg">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="section-label">Show in each row</div>
+  <div class="rows" id="field-rows">
+    <div class="row">
+      <span class="row-label">Channel name</span>
+      <label class="switch"><input type="checkbox" id="showChannel"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <span class="row-label">Duration</span>
+      <label class="switch"><input type="checkbox" id="showDuration"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <span class="row-label">View count</span>
+      <label class="switch"><input type="checkbox" id="showViews"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <span class="row-label">Upload age</span>
+      <label class="switch"><input type="checkbox" id="showAge"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <span class="row-label">Badges (Live, Members…)</span>
+      <label class="switch"><input type="checkbox" id="showBadges"><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <div class="saved" id="saved">Saved</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
